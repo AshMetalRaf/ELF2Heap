@@ -13,7 +13,7 @@
 
     <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="ps2elf" role="tab" aria-selected="true">PS2 ELF Tool</button>
-        <button class="tab" data-tab="converter" role="tab" aria-selected="false">Converter</button>
+        <button class="tab" data-tab="converter" role="tab" aria-selected="false">ASCII Converter</button>
         <button class="tab" data-tab="align" role="tab" aria-selected="false">ASCII Aligner</button>
         <button class="tab" data-tab="dump" role="tab" aria-selected="false">Dump Generator</button>
         <button class="tab" data-tab="mem" role="tab" aria-selected="false">Memory Mapping</button>
@@ -168,8 +168,8 @@ N0:0x005035c0:"[32-bit] Level 1"
                     <input id="endAddr" placeholder="0x00002000" />
                 </div>
                 <div>
-                    <label>Increment (hex)</label>
-                    <input id="increment" placeholder="0x0c" />
+                    <label>Offset (hex)</label>
+                    <input id="offsetEl" placeholder="0x0c" />
                 </div>
                 <div>
                     <label>First counter</label>
@@ -177,8 +177,8 @@ N0:0x005035c0:"[32-bit] Level 1"
                 </div>
             </div>
 
-            <label>Text to insert (one per line) — will repeat if shorter than address count</label>
-            <textarea id="dumpText" rows="6" placeholder='[32-bit] Example'></textarea>
+            <label>Text labels (can accept multiple lines, one per line) loops and repeats if you have fewer lines than addresses</label>
+            <textarea id="dumpText" rows="8" placeholder="[16-bit] Example A&#10;[32-bit] Example B"></textarea>
 
             <div class="controls">
                 <button id="generateDumpBtn">Generate Dump</button>
@@ -196,7 +196,8 @@ N0:0x005035c0:"[32-bit] Level 1"
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="tools.js"></script>
+    <script src="ps2_elf.js"></script>
+    <script src="memory_mapping.js"></script>
 </body>
-
 </html>
