@@ -21,7 +21,7 @@ CPU: Zilog Z80A
     'Apple II': `
 CPU: MOS Technology 6502
 0x0000-0xFFFF: Main RAM
-0x010000-0x01FFFF: Auxillary RAM
+0x010000-0x01FFFF: Auxiliary RAM
 `,
     'Arcadia 2001': `
 CPU: Signetics 2650A
@@ -133,27 +133,6 @@ CPU: Sharp LR35902
 0x010000-0x015FFF: Unused (GBC exclusive)
 0x016000-0x033FFF: Cartridge RAM (Banks 1-15)
 `,
-    'MegaDuck': `
-CPU: Sharp LR35902
-0x0000-0x00FF: Interrupt vector
-0x0100-0x014F: Cartridge header (Readonly)
-0x0150-0x3FFF: Cartridge ROM (fixed)
-0x4000-0x7FFF: Cartridge ROM (paged)
-0x8000-0x97FF: Tile RAM
-0x9800-0x9BFF: BG1 map data
-0x9C00-0x9FFF: BG2 map data
-0xA000-0xBFFF: Cartridge RAM (Bank 0)
-0xC000-0xCFFF: System RAM (fixed)
-0xD000-0xDFFF: System RAM (fixed)
-0xE000-0xFDFF: Echo RAM
-0xFE00-0xFE9F: Sprite RAM
-0xFEA0-0xFEFF: Unused
-0xFF00-0xFF7F: Hardware I/O
-0xFF80-0xFFFE: Quick RAM
-0xFFFF-0xFFFF: Interrupt enable
-0x010000-0x015FFF: Unused (GBC exclusive)
-0x016000-0x033FFF: Cartridge RAM (Banks 1-15)
-`,
     'GameBoy Color': `
 CPU: Sharp LR35902
 0x0000-0x00FF: Interrupt vector
@@ -226,6 +205,27 @@ CPU: Dual Hitachi SH-2 / Motorola 68000
 0x010000-0x04FFFF: 32X RAM
 0x050000-0x05FFFF: Cartridge RAM (Save RAM)
 `,
+    'MegaDuck': `
+CPU: Sharp LR35902
+0x0000-0x00FF: Interrupt vector
+0x0100-0x014F: Cartridge header (Readonly)
+0x0150-0x3FFF: Cartridge ROM (fixed)
+0x4000-0x7FFF: Cartridge ROM (paged)
+0x8000-0x97FF: Tile RAM
+0x9800-0x9BFF: BG1 map data
+0x9C00-0x9FFF: BG2 map data
+0xA000-0xBFFF: Cartridge RAM (Bank 0)
+0xC000-0xCFFF: System RAM (fixed)
+0xD000-0xDFFF: System RAM (fixed)
+0xE000-0xFDFF: Echo RAM
+0xFE00-0xFE9F: Sprite RAM
+0xFEA0-0xFEFF: Unused
+0xFF00-0xFF7F: Hardware I/O
+0xFF80-0xFFFE: Quick RAM
+0xFFFF-0xFFFF: Interrupt enable
+0x010000-0x015FFF: Unused (GBC exclusive)
+0x016000-0x033FFF: Cartridge RAM (Banks 1-15)
+`,
     'MSX': `
 CPU: Zilog Z80
 0x000000-0x07FFFF: System RAM (Paged RAM, up to 512KB)
@@ -269,14 +269,12 @@ CPU: MIPS R4300i
 `,
     'Nintendo DS': `
 CPU: Dual ARM7TDMI / ARM946E-S
-0x0000000-0x03FFFFF: System RAM (4MB)
-0x0400000-0x0FFFFFF: Unused (DSi exclusive padding)
-0x1000000-0x1003FFF: Data TCM
+0x000000-0x3FFFFF: System RAM (4MB)
+0x400000-0x43FFFF: DTCM (256KB window / check consoleinfo.c)
 `,
     'Nintendo DSi': `
 CPU: Dual ARM7TDMI / ARM946E-S
-0x0000000-0x0FFFFFF: System RAM (16MB)
-0x1000000-0x1003FFF: Data TCM
+0x000000-0xFFFFFF: System RAM (16MB)
 `,
     'Oric': `
 CPU: MOS Technology 6502
@@ -321,7 +319,7 @@ CPU: MIPS R4000 (Allegrex)
 0x00000000-0x007FFFFF: Kernel RAM (32MB/64MB models)
 0x00800000-0x01FFFFFF: System RAM (32MB/64MB models)
 `,
-    'Pokemon Mini': `
+    'Pokémon Mini': `
 CPU: V3085
 0x000000-0x000FFF: BIOS RAM
 0x001000-0x001FFF: System RAM
@@ -349,7 +347,7 @@ CPU: Epoch Super Cassette Vision CPU (uPD7801G)
 0x000000-0x000FFF: System ROM (BIOS, Readonly)
 0x001000-0x001FFF: Unused
 0x002000-0x003FFF: Video RAM
-0x004000-0x007FFFU: Unused
+0x004000-0x007FFF: Unused
 0x008000-0x00FF7F: Cartridge RAM
 0x00FF80-0x00FFFF: System RAM
 `,
